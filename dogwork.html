@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Isell Dogs & Stay — Dog Hotel & Marketplace</title>
+  <link rel="stylesheet" href="stylesdog.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">Isell Dogs & Stay</a>
+      <nav class="nav">
+        <a href="#hotel">Dog Hotel</a>
+        <a href="#market">Dogs for Sale</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Welcome to Isell Dogs & Stay</h1>
+        <p>Premium dog hotel services and a curated marketplace of healthy, vetted puppies.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#hotel">Book a Stay</a>
+          <a class="btn btn-alt" href="#market">Browse Puppies</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dog Hotel -->
+    <section id="hotel" class="container section">
+      <h2>Dog Hotel — Services & Booking</h2>
+      <p class="lead">Safe, loving care: daycare, overnight stays, grooming and training packages.</p>
+
+      <div class="hotel-grid">
+        <div class="hotel-services">
+          <h3>What we offer</h3>
+          <ul>
+            <li><strong>Daycare:</strong> Supervised play, socialization, daily reports.</li>
+            <li><strong>Overnight Boarding:</strong> Comfortable kennels or suites.</li>
+            <li><strong>Grooming:</strong> Bath, nails, brushing.</li>
+            <li><strong>Training:</strong> Short-term obedience/puppy classes.</li>
+          </ul>
+          <p><strong>Note:</strong> All dogs must be up-to-date on vaccinations and temperament-screened.</p>
+        </div>
+
+        <div class="hotel-booking" aria-labelledby="bookingHeading">
+          <h3 id="bookingHeading">Book a stay</h3>
+          <form id="bookingForm" class="form-card" novalidate>
+            <div class="form-row">
+              <label for="ownerName">Owner name</label>
+              <input id="ownerName" name="ownerName" required />
+            </div>
+            <div class="form-row">
+              <label for="dogName">Dog name</label>
+              <input id="dogName" name="dogName" required />
+            </div>
+            <div class="form-row">
+              <label for="serviceType">Service</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="">Choose a service</option>
+                <option>Daycare</option>
+                <option>Overnight Boarding</option>
+                <option>Grooming</option>
+                <option>Training</option>
+              </select>
+            </div>
+            <div class="form-row split">
+              <div>
+                <label for="startDate">Start date</label>
+                <input id="startDate" name="startDate" type="date" required />
+              </div>
+              <div>
+                <label for="endDate">End date</label>
+                <input id="endDate" name="endDate" type="date" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="notes">Notes (diet, meds)</label>
+              <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn">Request Booking</button>
+            </div>
+            <p class="active">Available for your bookings</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market -->
+    <section id="market" class="container section">
+      <h2>Dogs For Sale</h2>
+      <p class="lead">Search responsible breeders and available puppies — filtered by breed, price, and age.</p>
+
+      <div class="market-controls">
+        <input id="searchInput" type="search" placeholder="Search by name, breed or ID..." />
+        <select id="breedFilter">
+          <option value="">All breeds</option>
+        </select>
+        <select id="ageFilter">
+          <option value="">Any age</option>
+          <option value="puppy">Puppy (&lt; 6 months)</option>
+          <option value="young">Young (6–18 months)</option>
+          <option value="adult">Adult (&gt; 18 months)</option>
+        </select>
+        <button id="clearFilters" class="btn btn-small">Clear</button>
+      </div>
+
+      <div id="dogGrid" class="card-grid" aria-live="polite">
+        <!-- JS will populate dog cards here -->
+      </div>
+    </section>
+
+    <!-- About / Contact -->
+    <section id="about" class="container section">
+      <h2>About Isell Dogs & Stay</h2>
+      <p>We are a small team of dog lovers providing high-standard care and a vetted puppy marketplace.</p>
+    </section>
+
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <p>Questions? Reach out — this demo uses a simulated contact action.</p>
+      <form id="contactForm" class="form-card" novalidate>
+        <div class="form-row">
+          <label for="contactName">Your name</label>
+          <input id="contactName" required />
+        </div>
+        <div class="form-row">
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" type="email" required />
+        </div>
+        <div class="form-row">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="4" required></textarea>
+        </div>
+        <div class="form-row">
+          <button class="btn" type="submit">Send message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Isell Dogs & Stay — 2025</p>
+    </div>
+  </footer>
+
+  <template id="dogCardTmpl">
+    <article class="dog-card">
+      <img class="dog-photo" alt="" />
+      <div class="card-body">
+        <h3 class="dog-name"></h3>
+        <p class="dog-meta"></p>
+        <p class="dog-desc"></p>
+        <div class="card-actions">
+          <button class="btn btn-small btn-contact">Contact Seller</button>
+          <button class="btn btn-small btn-book">Book Hotel</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
